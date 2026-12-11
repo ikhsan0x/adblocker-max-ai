@@ -1,0 +1,29 @@
+name: dataset-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (offline, stdlib only)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Validate and audit fixtures
+        run: |
+          python -m adblock_dataset validate dataset/fixtures/records.jsonl --base-dir dataset/fixtures
+          python -m adblock_dataset audit dataset/fixtures/records.jsonl --base-dir dataset/fixtures --with-split
+      - name: False-positive gate on protected content
+        run: python -m adblock_dataset evaluate dataset/fixtures/records.jsonl --baseline promo --max-protected-fpr 0
