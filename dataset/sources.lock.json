@@ -1,6 +1,30 @@
 {
   "files": [
     {
+      "name": "abpindo-adservers",
+      "url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/c1efc29cdbddc3b5404a6288346e58cdb112e4b8/src/advert/adservers.txt",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "sha256": "cb8dfccaad1e833605741b3458be3fafed087ddc1c476e1628484e5e4aac7f1b",
+      "bytes": 3136,
+      "downloaded_at": "2026-12-11"
+    },
+    {
+      "name": "abpindo-adult-gambling-thirdparty",
+      "url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/c1efc29cdbddc3b5404a6288346e58cdb112e4b8/src/adult/adult_thirdparty.txt",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "sha256": "0b2658c665551350bf745812a73d2a1c72a00d624be766ef0d8ec144ed8c6467",
+      "bytes": 8895,
+      "downloaded_at": "2026-12-11"
+    },
+    {
+      "name": "abpindo-thirdparty",
+      "url": "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/c1efc29cdbddc3b5404a6288346e58cdb112e4b8/src/advert/thirdparty.txt",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "sha256": "386a4c925ee1ffe3594a76a61fc3a52f2124b66a7d5638ffeaff63a448cb3b58",
+      "bytes": 961,
+      "downloaded_at": "2026-12-11"
+    },
+    {
       "name": "blocklistproject-gambling",
       "url": "https://raw.githubusercontent.com/blocklistproject/Lists/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version/gambling-nl.txt",
       "commit": "ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6",

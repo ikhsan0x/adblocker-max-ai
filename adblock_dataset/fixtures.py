@@ -52,6 +52,23 @@ GAMBLING_ADS = [
         "Taruhan bola parlay, odds terbaik. Freebet untuk member baru, daftar di sini.",
         "Sportsbook lengkap, cashback kekalahan 5%. Main sekarang, anti rungkad.",
     ]),
+    # Indonesian patterns: RTP/pola wording, 4D lottery, e-wallet deposits,
+    # obfuscated spelling and a promotion injected into an article.
+    ("rekaanjp", "id", "rekaanjp.invalid", [
+        "RTP live hari ini 98%! Pola gacor mahjong ways, daftar sekarang dan klaim bonus.",
+        "Situs toto 4D resmi, diskon 66%. Login lewat link alternatif terbaru.",
+    ]),
+    ("contohdana", "id", "contohdana.invalid", [
+        "Main game dapat saldo e-wallet, deposit via QRIS 5rb, WD tanpa batas. Daftar sekarang!",
+        "Depo pulsa tanpa potongan, scatter turun terus. Gabung di Contohdana hari ini.",
+    ]),
+    ("samarslot", "id", "samarslot.invalid", [
+        "S-L-O-T g4c0r hari ini, kl1k link di bio untuk d4ftar.",
+        "J*d1 online aman, b0nus member baru 100%. Buruan gabung!",
+    ]),
+    ("sisipanartikel", "id", "beritasisip.invalid", [
+        "Baca juga: link slot gacor maxwin hari ini, daftar sekarang di situs terpercaya.",
+    ]),
 ]
 
 # Ads that are not about gambling, several on purpose using risky words.
@@ -78,6 +95,20 @@ NON_GAMBLING_ADS = [
     ]),
     ("kursusonline", "id", "kursusonline.invalid", [
         "Kursus data science 8 minggu, promo early bird. Daftar sekarang, kuota terbatas.",
+    ]),
+    # Indonesian hard negatives: "slot", "bandar", "undian" and "jackpot" in
+    # ordinary promotions.
+    ("bengkelmotor", "id", "bengkelmotor.invalid", [
+        "Slot servis motor akhir pekan masih tersedia. Booking sekarang dan dapat bonus ganti oli.",
+    ]),
+    ("tiketterbang", "id", "tiketterbang.invalid", [
+        "Tiket pesawat ke Bandar Lampung mulai 499rb. Pesan sekarang, bonus bagasi 20kg.",
+    ]),
+    ("undiantabungan", "id", "undiantabungan.invalid", [
+        "Undian berhadiah nasabah: setiap kelipatan saldo 500rb dapat satu kupon. Daftar tabungan sekarang!",
+    ]),
+    ("gamemancing", "id", "gamemancing.invalid", [
+        "Game memancing offline, kumpulkan koin dan menangkan jackpot ikan emas. Tanpa uang asli, unduh gratis.",
     ]),
 ]
 
@@ -107,6 +138,20 @@ NON_AD = [
      "Teman saya kalah banyak main slot, gimana cara membantunya berhenti tanpa menghakimi?"),
     ("discussion", "en", "forum-b", "forumexample.invalid",
      "Does anyone else find the number of betting adverts during football broadcasts excessive?"),
+    ("news", "id", "berita-d", "kabarcontoh.invalid",
+     "Satgas pemberantasan judi online menutup ribuan rekening penampung deposit slot sepanjang November."),
+    ("news", "id", "berita-e", "beritacontoh.invalid",
+     "Warga Bandar Lampung diminta waspada pesan berantai berisi link alternatif situs togel."),
+    ("education", "id", "edu-d", "edukasicontoh.invalid",
+     "Cara mengenali iklan judol terselubung: kata gacor, maxwin dan RTP live sering dipakai untuk menyamarkan promosi."),
+    ("education", "id", "edu-e", "sejarahcontoh.invalid",
+     "Mitologi Yunani: Zeus adalah raja para dewa yang bersemayam di Gunung Olimpus."),
+    ("support", "id", "support-c", "bantuancontoh.invalid",
+     "Jika anggota keluarga terjerat utang judi online, jangan menyalahkan. Hubungi layanan konseling terdekat untuk pendampingan."),
+    ("discussion", "id", "forum-c", "forumcontoh.invalid",
+     "Ada yang tahu cara memblokir iklan slot yang muncul di aplikasi baca komik? Mengganggu banget."),
+    ("other", "id", "parkir-a", "infogedung.invalid",
+     "Slot parkir motor di gedung ini penuh setiap pagi, datanglah sebelum jam delapan."),
     ("other", "id", "resep-a", "resepcontoh.invalid",
      "Resep nasi goreng kampung: bawang merah, cabai, kecap dan telur ceplok."),
     ("other", "en", "weather-a", "weatherexample.invalid",
@@ -121,6 +166,8 @@ UNCERTAIN = [
      "jackpot wording but unclear whether real money is involved"),
     ("uncertain-c", "en", "randomexample.invalid", "Lucky spin wheel: win prizes every day, play now.",
      "spin wheel could be a sweepstake or a gambling teaser"),
+    ("uncertain-d", "id", "acakcontoh3.invalid", "Kerja dari rumah, cuan jutaan per hari cukup modal HP. Chat admin sekarang.",
+     "money-making promise without a named product; could be a scam, investment or gambling lure"),
 ]
 
 SCREEN = (320, 480)

@@ -15,6 +15,7 @@ yang memuat materi iklan berlabel. Label `gambling_ad` tetap harus datang dari t
 | uBlock Origin uAssets (`uBlockOrigin/uAssets`) | Aturan filter dan resource uBO | Tidak ada daftar khusus judi | GPL-3.0 | Belum |
 | HaGeZi DNS Blocklists (`hagezi/dns-blocklists`) | DNS blocklist berkategori | **Ya**: Gambling full (704.242 domain), medium (111.645), mini (73.493) | GPL-3.0; README mengingatkan data upstream punya ketentuan sendiri | `gambling-onlydomains.txt` dan `gambling.mini-onlydomains.txt`, commit `f926561c` |
 | The Block List Project | Daftar domain berkategori | **Ya**: `gambling.txt` (278.856 domain unik di versi domain-only) | Unlicense (domain publik) | `alt-version/gambling-nl.txt`, commit `ee3bdbad` |
+| ABPindo (`ABPindo/indonesianadblockrules`) | Filter tambahan EasyList untuk iklan berbahasa Indonesia dan Malaysia | **Sebagian**: `src/adult/` mencampur judi dan dewasa, tidak dipisah di upstream | GPL-3.0-or-later **atau** CC BY-SA 3.0+ (dual, menurut berkas LICENSE; atribusi "The ABPindo authors" bila diperlukan) | `src/adult/adult_thirdparty.txt` (291 host), `src/advert/adservers.txt` (103) dan `src/advert/thirdparty.txt` (30), commit `c1efc29c` |
 
 Catatan: repositori The Block List Project sekarang ada di `blocklistproject/Lists`; nama lama di panduan
 (`The-Block-List-Project/Lists`) tidak lagi bisa dibaca langsung.
@@ -25,6 +26,26 @@ Hasil impor kandidat (11 Des 2026, semua lolos validator, semua `label=null`, `g
 - Pada commit yang sama, HaGeZi mini hampir seluruhnya subset dari full (hanya 1 domain yang tidak ada di full), jadi kandidat full sudah mencakup mini.
 - 56 domain muncul di daftar judi **dan** di EasyList adservers. Ini kandidat terbaik untuk ditinjau sebagai server iklan judi, tetap bukan label.
 - Domain `.id`: 471 di HaGeZi full, 326 di BLP. TLD terbanyak di HaGeZi: `.com`, `.top`, `.casino`, `.net`, `.buzz`, `.xyz`.
+
+### Khusus Indonesia (11 Des 2026)
+
+- Belum ada dataset publik berlabel untuk iklan judi Indonesia. Paper yang ada (Sentana dkk. 2025,
+  Muzakir dkk. 2025) tidak merilis datanya. Isi folder ini tetap kandidat dan fixture sintetis.
+- ABPindo `adult_thirdparty.txt`: 291 host, 167 di antaranya juga ada di daftar judi HaGeZi atau BLP,
+  184 namanya memuat kata seperti togel, poker, slot, bet, qq atau judi, dan 30 dari 184 itu tidak ada di
+  daftar judi mana pun. Sisanya kemungkinan host iklan dewasa atau popunder. Karena upstream mencampur judi
+  dan dewasa, semua host ini hanya kandidat dan tidak boleh dianggap label judi.
+- ABPindo `adservers.txt` dan `thirdparty.txt`: 133 host server iklan Indonesia, hanya 1 yang ada di daftar
+  judi dan 2 di EasyList adservers. Berguna sebagai kandidat iklan umum Indonesia.
+- Aturan kosmetik ABPindo (mis. `##.togel`, `##[href$="/LinkGacor"]`) tidak diimpor karena bukan host. Isinya
+  bisa jadi petunjuk kata kunci untuk peninjau, bukan label.
+- Subset `.id` (opsi `--tld id`): 553 host unik dari HaGeZi full, BLP dan ABPindo. Rinciannya 511 langsung
+  di bawah `.id`, 20 `.my.id`, 13 `.co.id`, 3 `.web.id`, 3 `.or.id`, 2 `.biz.id` dan 1 `.ac.id`.
+- Host `.ac.id`, `.or.id` dan sebagian `.co.id` di daftar judi kemungkinan situs sah yang disusupi halaman
+  judi. Memblokir seluruh host seperti ini bisa memblokir situs kampus atau organisasi, jadi perlakukan
+  sebagai kandidat yang perlu ditinjau per halaman, bukan per domain.
+- Banyak situs judi Indonesia memakai `.com`, `.xyz`, `.top` dan TLD murah lain, jadi subset `.id` hanya
+  sebagian kecil dari kandidat yang relevan untuk Indonesia.
 
 ## Dataset dan pengumpulan web
 

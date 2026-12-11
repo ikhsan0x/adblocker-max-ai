@@ -25,6 +25,11 @@ python -m adblock_dataset import-candidates --source hagezi-gambling-mini \
   --out data/candidates/hagezi-gambling-mini.jsonl \
   --expect-sha256 <sha256 dari sources.lock.json>
 
+# Hanya domain Indonesia (.id, .co.id, .my.id, ...)
+python -m adblock_dataset import-candidates --source hagezi-gambling-full \
+  --file data/raw/hagezi-gambling-full/<commit>/gambling-onlydomains.txt \
+  --out data/candidates/hagezi-gambling-full.id.jsonl --tld id
+
 # Fixture sintetis (sudah ada di dataset/fixtures)
 python -m adblock_dataset fixtures --out dataset/fixtures
 
@@ -82,9 +87,11 @@ training utama.
 pada konten yang dilindungi (berita, edukasi, layanan dukungan, diskusi). Opsi `--max-protected-fpr`
 membuat perintah gagal bila batas terlampaui, dan CI memakainya.
 
-Baseline kata kunci di `adblock_dataset/baseline.py` hanya untuk menguji pipeline. Pada fixture, mode
-`naive` memblokir 12 dari 12 konten dilindungi, mode `promo` 0 dari 12. Angka ini dari fixture buatan
-sendiri, jadi bukan ukuran akurasi nyata.
+Baseline kata kunci di `adblock_dataset/baseline.py` hanya untuk menguji pipeline. Pada 61 fixture
+(45 berbahasa Indonesia), mode `naive` memblokir 18 dari 18 konten dilindungi, mode `promo` 0 dari 18
+dengan precision 0,94 dan recall 0,81. Yang terlewat adalah promosi dengan ejaan samaran ("S-L-O-T g4c0r",
+"J*d1") dan promosi yang tidak menyebut kata judi sama sekali; yang salah blokir adalah iklan bengkel
+dengan kata "slot servis". Angka ini dari fixture buatan sendiri, jadi bukan ukuran akurasi nyata.
 
 ## Checklist sebelum training
 

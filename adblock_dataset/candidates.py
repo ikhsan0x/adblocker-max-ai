@@ -107,13 +107,20 @@ def candidate_record(
         "bbox": None,
         "split_group": f"domain:{registrable_domain(host)}",
         "license": source["license"],
-        "notes": f"candidate from category '{source.get('category', 'unknown')}'; not a label",
+        "notes": _notes(source),
         "label": None,
         "content_type": "unknown",
         "source_kind": source["kind"],
         "source_sha256": sha256,
         "transforms": ["hostname_only", "dedupe"],
     }
+
+
+def _notes(source: dict[str, Any]) -> str:
+    note = f"candidate from category '{source.get('category', 'unknown')}'"
+    if source.get("region"):
+        note += f"; list maintained for region {source['region']}"
+    return note + "; not a label"
 
 
 def import_candidates(
@@ -123,13 +130,29 @@ def import_candidates(
     sha256: str,
     collected_at: str,
     limit: int | None = None,
+    tld: str | None = None,
 ) -> Iterator[dict[str, Any]]:
-    """Yield candidate records from a local list file (no network)."""
+    """Yield candidate records from a local list file (no network).
+
+    ``tld`` keeps only hostnames under that top-level domain, for example
+    ``"id"`` for Indonesian country-code domains (``*.id``, ``*.co.id``).
+    ``limit`` counts records after that filter.
+    """
+    suffix = None
+    if tld:
+        suffix = "." + tld.strip().strip(".").lower()
+    count = 0
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for i, host in enumerate(iter_hostnames(fh)):
-            if limit is not None and i >= limit:
+        for host in iter_hostnames(fh):
+            if suffix and not host.endswith(suffix):
+                continue
+            if limit is not None and count >= limit:
                 break
-            yield candidate_record(host, source=source, sha256=sha256, collected_at=collected_at)
+            rec = candidate_record(host, source=source, sha256=sha256, collected_at=collected_at)
+            if suffix:
+                rec["transforms"].append(f"tld_filter:{suffix[1:]}")
+            count += 1
+            yield rec
 
 
 def sha256_file(path: Path) -> str:
