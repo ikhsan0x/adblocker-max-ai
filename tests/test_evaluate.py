@@ -42,6 +42,15 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(result["protected_content"]["blocked"], [])
         self.assertGreater(result["overall"]["recall"], 0.8)
 
+    def test_place_names_with_bandar_are_not_gambling(self):
+        self.assertFalse(baseline.score("Tiket ke Bandar Lampung, pesan sekarang dapat bonus bagasi.", "promo")[0])
+        self.assertFalse(baseline.score("Promo parkir bandar udara, daftar member.", "promo")[0])
+        self.assertTrue(baseline.score("Bandar togel terpercaya, daftar sekarang.", "promo")[0])
+
+    def test_warning_news_is_context(self):
+        text = "Warga diminta waspada pesan berisi link alternatif situs togel."
+        self.assertFalse(baseline.score(text, "promo")[0])
+
     def test_bet_substring_is_not_a_match(self):
         self.assertFalse(baseline.score("Choose between two plans, daftar sekarang", "naive")[0])
 

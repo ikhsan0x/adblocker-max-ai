@@ -88,6 +88,31 @@ class CandidateTests(unittest.TestCase):
             records = list(import_candidates(path, source=SOURCE, sha256="0" * 64, collected_at="2026-12-11", limit=2))
         self.assertEqual(len(records), 2)
 
+    def test_tld_filter_keeps_only_that_country_code(self):
+        # Reserved names only (RFC 2606); "id" works the same way.
+        text = "slot.example\nbet.co.example\nlookalike.notexample\ncasino.invalid\n"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "list.txt"
+            path.write_text(text)
+            records = list(import_candidates(path, source=SOURCE, sha256="0" * 64,
+                                             collected_at="2026-12-11", tld=".EXAMPLE"))
+            limited = list(import_candidates(path, source=SOURCE, sha256="0" * 64,
+                                             collected_at="2026-12-11", tld="example", limit=1))
+        self.assertEqual([r["hostname"] for r in records], ["slot.example", "bet.co.example"])
+        self.assertEqual(len(limited), 1)
+        for rec in records:
+            self.assertIn("tld_filter:example", rec["transforms"])
+            self.assertEqual(validate_record(rec), [], rec)
+
+    def test_region_is_noted_but_not_a_label(self):
+        source = dict(SOURCE, region="ID")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "list.txt"
+            path.write_text("slot.example\n")
+            rec = next(import_candidates(path, source=source, sha256="0" * 64, collected_at="2026-12-11"))
+        self.assertIn("region ID", rec["notes"])
+        self.assertIsNone(rec["label"])
+
 
 if __name__ == "__main__":
     unittest.main()

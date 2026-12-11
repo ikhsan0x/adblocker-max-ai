@@ -57,7 +57,8 @@ def cmd_import(args: argparse.Namespace) -> int:
     if args.expect_sha256 and sha != args.expect_sha256:
         raise SystemExit(f"checksum mismatch: {sha} != {args.expect_sha256}")
     collected = args.collected_at or _dt.date.today().isoformat()
-    n = write_jsonl(args.out, import_candidates(args.file, source=src, sha256=sha, collected_at=collected, limit=args.limit))
+    n = write_jsonl(args.out, import_candidates(args.file, source=src, sha256=sha, collected_at=collected,
+                                                    limit=args.limit, tld=args.tld))
     print(f"wrote {n} candidate records to {args.out} (sha256 {sha})")
     return 0
 
@@ -142,6 +143,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--expect-sha256")
     s.add_argument("--collected-at")
     s.add_argument("--limit", type=int)
+    s.add_argument("--tld", help="keep only hostnames under this top-level domain, e.g. id")
     s.set_defaults(func=cmd_import)
 
     s = sub.add_parser("fixtures", help="write synthetic fixture records and images")

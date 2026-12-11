@@ -22,7 +22,8 @@ import re
 # Zagi et al. (2025) measurement found plain "bet" matched words like "between".
 GAMBLING_TERMS = (
     r"judi", r"judol", r"slot(?:\s*online)?", r"gacor", r"maxwin", r"togel", r"toto(?:\s*macau)?",
-    r"bandar", r"kasino", r"casino", r"taruhan", r"betting", r"sportsbook", r"poker",
+    # "Bandar Lampung", "bandar udara" (airport) and "Bandar Seri Begawan" are places.
+    r"bandar(?!\s*(?:lampung|udara|seri))", r"kasino", r"casino", r"taruhan", r"betting", r"sportsbook", r"poker",
     r"jackpot", r"scatter", r"rtp", r"zeus", r"parlay", r"sabung", r"roulette", r"baccarat",
 )
 PROMO_CUES = (
@@ -35,6 +36,7 @@ CONTEXT_CUES = (
     r"bahaya", r"dampak", r"kecanduan", r"konseling", r"rehabilitasi", r"penelitian", r"studi",
     r"berita", r"melaporkan", r"arrested", r"police", r"regulator", r"addiction", r"helpline",
     r"research", r"study", r"report(?:ed|s)?", r"counsel+ing", r"awareness", r"pemberantasan",
+    r"waspada", r"mengimbau", r"imbauan", r"hati-hati", r"modus", r"penipuan",
 )
 
 

@@ -44,6 +44,42 @@
       "kind": "filter_list",
       "category": "ad servers (all topics)",
       "ad_candidate": true
+    },
+    {
+      "repo": "ABPindo/indonesianadblockrules",
+      "repo_url": "https://github.com/ABPindo/indonesianadblockrules",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0",
+      "kind": "filter_list",
+      "region": "ID",
+      "name": "abpindo-adult-gambling-thirdparty",
+      "path": "src/adult/adult_thirdparty.txt",
+      "category": "Indonesian gambling and adult third-party hosts (mixed, not separated upstream)",
+      "ad_candidate": true
+    },
+    {
+      "repo": "ABPindo/indonesianadblockrules",
+      "repo_url": "https://github.com/ABPindo/indonesianadblockrules",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0",
+      "kind": "filter_list",
+      "region": "ID",
+      "name": "abpindo-adservers",
+      "path": "src/advert/adservers.txt",
+      "category": "Indonesian ad servers (all topics)",
+      "ad_candidate": true
+    },
+    {
+      "repo": "ABPindo/indonesianadblockrules",
+      "repo_url": "https://github.com/ABPindo/indonesianadblockrules",
+      "commit": "c1efc29cdbddc3b5404a6288346e58cdb112e4b8",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0",
+      "kind": "filter_list",
+      "region": "ID",
+      "name": "abpindo-thirdparty",
+      "path": "src/advert/thirdparty.txt",
+      "category": "Indonesian third-party ad hosts (all topics)",
+      "ad_candidate": true
     }
   ]
 }
