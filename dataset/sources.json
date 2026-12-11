@@ -1,0 +1,49 @@
+{
+  "_comment": "Pinned candidate sources. Entries are candidates, never labels. Commits pinned on 2026-12-11; update deliberately and re-run fetch to refresh sources.lock.json.",
+  "sources": [
+    {
+      "name": "hagezi-gambling-mini",
+      "repo": "hagezi/dns-blocklists",
+      "repo_url": "https://github.com/hagezi/dns-blocklists",
+      "commit": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+      "path": "wildcard/gambling.mini-onlydomains.txt",
+      "license": "GPL-3.0",
+      "kind": "dns_blocklist",
+      "category": "gambling",
+      "ad_candidate": null
+    },
+    {
+      "name": "hagezi-gambling-full",
+      "repo": "hagezi/dns-blocklists",
+      "repo_url": "https://github.com/hagezi/dns-blocklists",
+      "commit": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+      "path": "wildcard/gambling-onlydomains.txt",
+      "license": "GPL-3.0",
+      "kind": "dns_blocklist",
+      "category": "gambling",
+      "ad_candidate": null
+    },
+    {
+      "name": "blocklistproject-gambling",
+      "repo": "blocklistproject/Lists",
+      "repo_url": "https://github.com/blocklistproject/Lists",
+      "commit": "ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6",
+      "path": "alt-version/gambling-nl.txt",
+      "license": "Unlicense",
+      "kind": "dns_blocklist",
+      "category": "gambling",
+      "ad_candidate": null
+    },
+    {
+      "name": "easylist-adservers",
+      "repo": "easylist/easylist",
+      "repo_url": "https://github.com/easylist/easylist",
+      "commit": "41a007935a483f8f567420045b385ff486be3475",
+      "path": "easylist/easylist_adservers.txt",
+      "license": "GPL-3.0-or-later OR CC-BY-SA-3.0",
+      "kind": "filter_list",
+      "category": "ad servers (all topics)",
+      "ad_candidate": true
+    }
+  ]
+}

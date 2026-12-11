@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "name": "blocklistproject-gambling",
+      "url": "https://raw.githubusercontent.com/blocklistproject/Lists/ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6/alt-version/gambling-nl.txt",
+      "commit": "ee3bdbaddf49c756cf3340bb2e6a9dee5282d1c6",
+      "sha256": "25a78dfe5f68dded2f52e8c6eb711a6693750d8bc7bde750ecc6044b04c66888",
+      "bytes": 4479130,
+      "downloaded_at": "2026-12-11"
+    },
+    {
+      "name": "easylist-adservers",
+      "url": "https://raw.githubusercontent.com/easylist/easylist/41a007935a483f8f567420045b385ff486be3475/easylist/easylist_adservers.txt",
+      "commit": "41a007935a483f8f567420045b385ff486be3475",
+      "sha256": "269b24c86c29b81604f49688b20bd7f237771a7b2306c6b23e93a96264b61b9e",
+      "bytes": 1084165,
+      "downloaded_at": "2026-12-11"
+    },
+    {
+      "name": "hagezi-gambling-full",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/gambling-onlydomains.txt",
+      "commit": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+      "sha256": "b8d4d5fc3b84caa5f3830e724b1d9d10db7f2ff259ca878a33dd83de9c990dad",
+      "bytes": 12418794,
+      "downloaded_at": "2026-12-11"
+    },
+    {
+      "name": "hagezi-gambling-mini",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/f926561c795a9f3daa5ea5e4db202a1ea2840c68/wildcard/gambling.mini-onlydomains.txt",
+      "commit": "f926561c795a9f3daa5ea5e4db202a1ea2840c68",
+      "sha256": "ecd1674b1b9df3565cc5e63cb5d08435d8722589e11746152e6d22fd9967f100",
+      "bytes": 1306255,
+      "downloaded_at": "2026-12-11"
+    }
+  ]
+}
